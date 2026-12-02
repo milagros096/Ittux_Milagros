@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TecNM Campus Tuxtepec - Portal Oficial</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- FontAwesome para iconos -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --gob-guinda: #691C32;
+            --gob-dorado: #BC955C;
+            --tec-blue: #1b396a;
+        }
+        body {
+            font-family: 'Open Sans', Arial, sans-serif;
+            background-color: #f4f6f9;
+            margin: 0;
+        }
+        /* 1. Barra superior Gobierno de México */
+        .top-gob-bar {
+            background-color: var(--gob-guinda);
+            color: white;
+            font-size: 13px;
+            padding: 6px 0;
+        }
+        .top-gob-bar a {
+            color: white;
+            text-decoration: none;
+        }
+        .top-gob-bar a:hover {
+            text-decoration: underline;
+        }
+
+        /* 2. Cabecera institucional */
+        .header-institucional {
+            background-color: #ffffff;
+            padding: 10px 0;
+            border-bottom: 1px solid #dee2e6;
+        }
+        
+        /* Iconos circulares superiores derechos */
+        .icon-circle-btn {
+            width: 32px;
+            height: 32px;
+            background-color: var(--tec-blue);
+            color: white;
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 13px;
+            text-decoration: none;
+            transition: opacity 0.2s;
+        }
+        .icon-circle-btn:hover {
+            opacity: 0.85;
+            color: white;
+        }
+
+        /* 3. Sub-barra de Enlaces Institucionales */
+        .sub-nav-bar {
+            background-color: #ffffff;
+            border-bottom: 1px solid #ddd;
+            font-size: 13px;
+        }
+        .sub-nav-bar .nav-link {
+            color: #444 !important;
+            padding: 8px 12px;
+            font-weight: 600;
+        }
+        .sub-nav-bar .nav-link:hover {
+            color: var(--gob-guinda) !important;
+        }
+
+        /* 4. Barra de Navegación Principal Oscura con Menú Desplegable */
+        .navbar-gob {
+            background-color: var(--tec-blue) !important;
+            font-size: 13px;
+            padding: 0;
+        }
+        .navbar-gob .nav-link {
+            color: #ffffff !important;
+            padding: 10px 14px !important;
+            transition: color 0.2s;
+        }
+        .navbar-gob .nav-link:hover, .navbar-gob .dropdown-item:hover {
+            color: var(--gob-dorado) !important;
+        }
+        .navbar-gob .dropdown-menu {
+            background-color: var(--tec-blue);
+            border: 1px solid #2a4c82;
+            border-radius: 0;
+        }
+        .navbar-gob .dropdown-item {
+            color: white;
+            font-size: 13px;
+            padding: 8px 16px;
+        }
+        .navbar-gob .dropdown-item:hover {
+            background-color: #152d54;
+        }
+
+        /* Buscador */
+        .search-container {
+            background: #ffffff;
+            padding: 10px 15px;
+            border-bottom: 1px solid #e0e0e0;
+        }
+        .search-input-group {
+            max-width: 280px;
+        }
+
+        /* Carrusel Principal de Imágenes (Estilo de la imagen de referencia) */
+        .carousel-item {
+            height: 420px;
+            background-color: #ffffff;
+            position: relative;
+        }
+        .carousel-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        .carousel-caption-custom {
+            position: absolute;
+            bottom: 30px;
+            left: 50px;
+            background: rgba(255, 255, 255, 0.9);
+            padding: 15px 25px;
+            border-left: 5px solid var(--gob-guinda);
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+            max-width: 500px;
+        }
+
+        /* Estilo de la galería secundaria inferior */
+        .section-title-line {
+            border-bottom: 2px solid var(--gob-guinda);
+            display: inline-block;
+            padding-bottom: 5px;
+        }
+        .gallery-card {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            border: none;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.06);
+            border-radius: 6px;
+            overflow: hidden;
+        }
+        .gallery-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.12);
+        }
+
+        /* Conclusiones de la tarea */
+        .conclusions-box {
+            background: #ffffff;
+            border-left: 5px solid var(--gob-guinda);
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            border-radius: 4px;
+        }
+
+        footer {
+            background-color: var(--gob-guinda);
+            color: white;
+            padding: 30px 0;
+            font-size: 13px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 1. Barra Superior Gobierno de México -->
+    <div class="top-gob-bar">
+        <div class="container d-flex justify-content-between align-items-center">
+            <div>
+                <a href="https://www.gob.mx" target="_blank" class="fw-bold">Gobierno de México</a>
+            </div>
+            <div class="d-flex align-items-center gap-3">
+                <a href="#">Trámites</a>
+                <a href="#">Gobierno</a>
+                <a href="#"><i class="fas fa-search"></i></a>
+            </div>
+        </div>
+    </div>
+
+    <!-- 2. Cabecera con Logotipos Secretaría de Educación y TecNM -->
+    <div class="header-institucional">
+        <div class="container d-flex justify-content-between align-items-center flex-wrap">
+            <div class="d-flex align-items-center gap-2">
+                <div style="font-family: serif; color: var(--gob-guinda); font-size: 20px; font-weight: bold;">
+                    <i class="fas fa-landmark"></i> Educación
+                    <span class="d-block text-muted" style="font-size: 9px; font-family: sans-serif; font-weight: normal;">SECRETARÍA DE EDUCACIÓN PÚBLICA</span>
+                </div>
+            </div>
+            <div class="d-flex align-items-center gap-4">
+                <div class="text-end d-none d-md-block">
+                    <span class="fw-bold text-primary" style="font-size: 12px; letter-spacing: 0.5px;">TECNOLÓGICO NACIONAL DE MÉXICO</span>
+                </div>
+                <div class="d-flex align-items-center gap-2">
+                    <a href="#" class="icon-circle-btn" title="Directorio"><i class="fas fa-th"></i></a>
+                    <a href="#" class="icon-circle-btn" title="Gobierno"><i class="fas fa-globe"></i></a>
+                    <a href="#" class="icon-circle-btn" title="Prensa"><i class="fas fa-bullhorn"></i></a>
+                    <a href="#" class="icon-circle-btn bg-danger" title="Traductor"><i class="fas fa-language"></i></a>
+                    <a href="#" class="icon-circle-btn bg-success" title="Accesibilidad"><i class="fas fa-universal-access"></i></a>
+                    <span class="fw-bold ms-2 text-dark" style="font-size: 13px;">A+ A- A</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 3. Sub-barra de Enlaces Institucionales -->
+    <div class="sub-nav-bar py-1">
+        <div class="container d-flex justify-content-end">
+            <ul class="nav">
+                <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle" data-bs-toggle="dropdown" href="#">Alumnos</a>
+                    <ul class="dropdown-menu shadow">
+                        <li><a class="dropdown-item" href="#">S.I.E.</a></li>
+                        <li><a class="dropdown-item" href="#">Horarios</a></li>
+                        <li><a class="dropdown-item" href="#">Calificaciones</a></li>
+                    </ul>
+                </li>
+                <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle" data-bs-toggle="dropdown" href="#">Académicos</a>
+                    <ul class="dropdown-menu shadow">
+                        <li><a class="dropdown-item" href="#">Portal Docente</a></li>
+                        <li><a class="dropdown-item" href="#">Cuerpos Académicos</a></li>
+                    </ul>
+                </li>
+                <li class="nav-item"><a class="nav-link" href="#">Egresados</a></li>
+                <li class="nav-item"><a class="nav-link" href="#">Protección de Datos Personales</a></li>
+                <li class="nav-item"><a class="nav-link" href="#">Transparencia TecNM</a></li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- 4. Barra de Navegación Principal con Menú Desplegable "Conócenos" -->
+    <nav class="navbar navbar-expand-lg navbar-gob sticky-top shadow-sm">
+        <div class="container">
+            <button class="navbar-toggler text-white my-1" type="button" data-bs-toggle="collapse" data-bs-target="#menuPrincipal">
+                <span class="navbar-toggler-icon" style="filter: invert(1);"></span> Menú Principal
+            </button>
+            <div class="collapse navbar-collapse" id="menuPrincipal">
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item"><a class="nav-link" href="#"><i class="fas fa-home"></i></a></li>
+                    
+                    <!-- Menú Conócenos desplegable real -->
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle active" href="#" id="dropdownConocenos" data-bs-toggle="dropdown" aria-expanded="false">Conócenos</a>
+                        <ul class="dropdown-menu shadow" aria-labelledby="dropdownConocenos">
+                            <li><a class="dropdown-item" href="#" data-bs-toggle="modal" data-bs-target="#modalMision">Misión y Visión</a></li>
+                            <li><a class="dropdown-item" href="#" data-bs-toggle="modal" data-bs-target="#modalHistoria">Nuestra Historia</a></li>
+                            <li><a class="dropdown-item" href="#" data-bs-toggle="modal" data-bs-target="#modalOrganigrama">Organigrama</a></li>
+                            <li><a class="dropdown-item" href="#">Encuentro Regional de Escoltas y Bandas</a></li>
+                            <li><a class="dropdown-item" href="#">Repositorio</a></li>
+                            <li><a class="dropdown-item" href="#">Bienestar Psicosocial</a></li>
+                            <li><a class="dropdown-item" href="#">Preguntas Frecuentes</a></li>
+                        </ul>
+                    </li>
+
+                    <li class="nav-item"><a class="nav-link" href="#">Admisión</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#carreras">Carreras</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#">Investigación</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#">SGC</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#">Reglamentos</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#">E-Mail</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#">Moodle</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#">E-Libro</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#">Certificación</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#">Pago En Línea</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Barra de Búsqueda -->
+    <div class="search-container">
+        <div class="container">
+            <div class="input-group search-input-group">
+                <input type="text" class="form-control form-control-sm rounded-0" placeholder="Buscar...">
+                <button class="btn btn-outline-secondary btn-sm rounded-0" type="button"><i class="fas fa-search"></i></button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 5. CARRUSEL PRINCIPAL DE IMÁGENES MÚLTIPLES (Estilo idéntico a tu referencia con círculos inferiores) -->
+    <div id="mainCarousel" class="carousel slide" data-bs-ride="carousel">
+        <!-- Indicadores de círculos inferiores -->
+        <div class="carousel-indicators">
+            <button type="button" data-bs-target="#mainCarousel" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Slide 1"></button>
+            <button type="button" data-bs-target="#mainCarousel" data-bs-slide-to="1" aria-label="Slide 2"></button>
+            <button type="button" data-bs-target="#mainCarousel" data-bs-slide-to="2" aria-label="Slide 3"></button>
+            <button type="button" data-bs-target="#mainCarousel" data-bs-slide-to="3" aria-label="Slide 4"></button>
+        </div>
+
+        <!-- Diapositivas del Carrusel -->
+        <div class="carousel-inner">
+            <!-- Diapositiva 1: Arte y Cultura (Inspirada en tu imagen 5) -->
+            <div class="carousel-item active">
+                <img src="https://images.unsplash.com/photo-1541339907198-e08756dedf3f?auto=format&fit=crop&w=1400&q=80" alt="Encuentro de Arte y Cultura">
+                <div class="carousel-caption-custom d-none d-md-block">
+                    <span class="badge bg-secondary mb-1">Evento Nacional</span>
+                    <h5 class="fw-bold text-dark mb-1">Encuentro Nacional de Arte y Cultura del TecNM</h5>
+                    <p class="small text-muted mb-0">Impulsando las tradiciones, el talento artístico y cultural de nuestra comunidad estudiantil.</p>
+                </div>
+            </div>
+            <!-- Diapositiva 2: Bienvenidos Conejos -->
+            <div class="carousel-item">
+                <img src="https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=1400&q=80" alt="Inicio de Semestre">
+                <div class="carousel-caption-custom d-none d-md-block">
+                    <span class="badge bg-success mb-1">Agosto - Diciembre 2026</span>
+                    <h5 class="fw-bold text-dark mb-1">¡Bienvenidos Conejos al Nuevo Semestre!</h5>
+                    <p class="small text-muted mb-0">Orgullosamente Tec Tuxtepec — La casa de los conejos 🐰 formando profesionales de éxito.</p>
+                </div>
+            </div>
+            <!-- Diapositiva 3: Innovación Tecnológica -->
+            <div class="carousel-item">
+                <img src="https://images.unsplash.com/photo-1531482615713-2afd69097998?auto=format&fit=crop&w=1400&q=80" alt="Innovación y Sistemas">
+                <div class="carousel-caption-custom d-none d-md-block">
+                    <span class="badge bg-primary mb-1">Tecnología y Proyectos</span>
+                    <h5 class="fw-bold text-dark mb-1">Laboratorios y Desarrollo Académico</h5>
+                    <p class="small text-muted mb-0">Espacios equipados para la práctica de ingeniería, sistemas y proyectos de vinculación.</p>
+                </div>
+            </div>
+            <!-- Diapositiva 4: Ceremonias y Campus -->
+            <div class="carousel-item">
+                <img src="https://images.unsplash.com/photo-1562774053-701939374585?auto=format&fit=crop&w=1400&q=80" alt="Campus TecNM">
+                <div class="carousel-caption-custom d-none d-md-block">
+                    <span class="badge bg-warning text-dark mb-1">Infraestructura</span>
+                    <h5 class="fw-bold text-dark mb-1">Nuestras Instalaciones</h5>
+                    <p class="small text-muted mb-0">Un campus comprometido con la excelencia educativa en la Cuenca del Papaloapan.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Controles de flecha laterales -->
+        <button class="carousel-control-prev" type="button" data-bs-target="#mainCarousel" data-bs-slide="prev">
+            <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+            <span class="visually-hidden">Anterior</span>
+        </button>
+        <button class="carousel-control-next" type="button" data-bs-target="#mainCarousel" data-bs-slide="next">
+            <span class="carousel-control-next-icon" aria-hidden="true"></span>
+            <span class="visually-hidden">Siguiente</span>
+        </button>
+    </div>
+
+    <!-- SECCIÓN DE GALERÍA INFERIOR (Estilo Comunicación) -->
+    <section class="container py-5">
+        <div class="text-center mb-5">
+            <h2 class="fw-bold text-dark section-title-line">Comunicación y Vida Estudiantil</h2>
+            <p class="text-muted mt-2 small">Actividades académicas, culturales y de vinculación del TecNM Campus Tuxtepec.</p>
+        </div>
+        
+        <div class="row g-4">
+            <div class="col-md-4">
+                <div class="card gallery-card h-100 bg-white">
+                    <img src="https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=600&q=80" class="card-img-top" alt="Estudiantes en talleres" style="height: 190px; object-fit: cover;">
+                    <div class="card-body">
+                        <span class="badge bg-primary mb-2">Académico</span>
+                        <h5 class="fw-bold text-dark h6">Jornadas de Innovación Tecnológica</h5>
+                        <p class="small text-muted mb-0">Talleres prácticos de programación y desarrollo de sistemas enfocados en las necesidades de la región.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card gallery-card h-100 bg-white">
+                    <img src="https://images.unsplash.com/photo-1531482615713-2afd69097998?auto=format&fit=crop&w=600&q=80" class="card-img-top" alt="Trabajo en equipo" style="height: 190px; object-fit: cover;">
+                    <div class="card-body">
+                        <span class="badge bg-success mb-2">Proyectos</span>
+                        <h5 class="fw-bold text-dark h6">Colaboración y Residencias</h5>
+                        <p class="small text-muted mb-0">Estudiantes desarrollando soluciones informáticas y aplicando metodologías ágiles en laboratorios.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card gallery-card h-100 bg-white">
+                    <img src="https://images.unsplash.com/photo-1541339907198-e08756dedf3f?auto=format&fit=crop&w=600&q=80" class="card-img-top" alt="Campus y cultura" style="height: 190px; object-fit: cover;">
+                    <div class="card-body">
+                        <span class="badge bg-warning text-dark mb-2">Cultura y Deporte</span>
+                        <h5 class="fw-bold text-dark h6">Actividades Cívicas y Deportivas</h5>
+                        <p class="small text-muted mb-0">Impulso a la escolta, banda de guerra, torneos internos y eventos conmemorativos de la comunidad conejos.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sección de Carreras -->
+    <section id="carreras" class="container py-4 bg-white rounded shadow-sm mb-5">
+        <h2 class="fw-bold text-center mb-4" style="color: var(--gob-guinda);">Oferta Académica Interactiva</h2>
+        <div class="row g-4">
+            <div class="col-md-4">
+                <div class="p-3 border rounded text-center h-100">
+                    <i class="fas fa-laptop-code fa-3x mb-3 text-primary"></i>
+                    <h4>Sistemas Computacionales</h4>
+                    <p class="text-muted small">Arquitecturas de software, desarrollo web y bases de datos avanzadas.</p>
+                    <button class="btn btn-outline-primary btn-sm" data-bs-toggle="modal" data-bs-target="#modalSistemas">Ver Información</button>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="p-3 border rounded text-center h-100">
+                    <i class="fas fa-chart-line fa-3x mb-3 text-success"></i>
+                    <h4>Gestión Empresarial</h4>
+                    <p class="text-muted small">Optimización de procesos estratégicos en las organizaciones modernas.</p>
+                    <button class="btn btn-outline-success btn-sm" data-bs-toggle="modal" data-bs-target="#modalGestion">Ver Información</button>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="p-3 border rounded text-center h-100">
+                    <i class="fas fa-hard-hat fa-3x mb-3 text-warning"></i>
+                    <h4>Ingeniería Civil</h4>
+                    <p class="text-muted small">Diseño y construcción de infraestructura urbana y estructural.</p>
+                    <button class="btn btn-outline-warning btn-sm" data-bs-toggle="modal" data-bs-target="#modalCivil">Ver Información</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECCIÓN DE CONCLUSIONES REQUERIDA PARA LA TAREA -->
+    <section class="container py-4 mb-5">
+        <div class="conclusions-box p-4 p-md-5">
+            <h3 class="fw-bold mb-3" style="color: var(--gob-guinda);"><i class="fas fa-file-alt me-2"></i>Conclusiones de la Práctica</h3>
+            <p class="text-secondary">En esta práctica se estructuró un portal web institucional interactivo de alta fidelidad basado en la identidad gráfica oficial del TecNM Campus Tuxtepec. Se integró un carrusel dinámico superior de imágenes múltiples con sus indicadores circulares y menús desplegables en la sección "Conócenos"[cite: 1, 4] para dotar de realismo y dinamismo al sitio web. Para su desarrollo se emplearon:</p>
+            <ul class="text-secondary">
+                <li><strong>HTML5:</strong> Empleado como estándar semántico para definir la estructura de contenedores, carruseles, menús desplegables y tarjetas informativas[cite: 1].</li>
+                <li><strong>CSS3:</strong> Utilizado para aplicar estilos personalizados acordes a la paleta oficial (guinda y azul marino), además de gestionar transiciones y efectos de sombra[cite: 1].</li>
+                <li><strong>Bootstrap 5:</strong> Proveedor clave de componentes interactivos y responsivos (como el componente `carousel` con indicadores y los modales flotantes), facilitando una navegación moderna y fluida sin requerir múltiples páginas[cite: 1].</li>
+            </ul>
+            <p class="text-secondary mb-0"><strong>Opinión personal sobre las tecnologías:</strong> La integración de Bootstrap junto con HTML y CSS resulta excelente para maquetar interfaces profesionales en poco tiempo. Las clases de Bootstrap automatizan la adaptabilidad en dispositivos móviles, mientras que el diseño personalizado permite replicar con exactitud la estética institucional requerida.</p>
+        </div>
+    </section>
+
+    <!-- Modales Interactivos -->
+    <div class="modal fade" id="modalMision" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header bg-primary text-white">
+                    <h5 class="modal-title">Misión y Visión - Tec Tuxtepec</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <p><strong>Misión:</strong> Formar profesionales competitivos en el área de la ciencia y tecnología con ética y sentido humano.</p>
+                    <p><strong>Visión:</strong> Ser una institución de excelencia en educación superior tecnológica reconocida por su contribución al desarrollo regional.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="modalHistoria" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header bg-primary text-white">
+                    <h5 class="modal-title">Nuestra Historia</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <p>El Instituto Tecnológico de Tuxtepec ha brindado educación superior de calidad durante décadas en la región de la Cuenca del Papaloapan, consolidándose como la casa de los conejos.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="modalOrganigrama" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header bg-primary text-white">
+                    <h5 class="modal-title">Organigrama Institucional</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <p>Estructura organizacional conformada por la Dirección, Subdirecciones Académica, de Servicios Administrativos y de Planeación y Vinculación.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Pie de página Institucional -->
+    <footer>
+        <div class="container text-center">
+            <p class="mb-1 fw-bold">Instituto Tecnológico de Tuxtepec</p>
+            <p class="text-white-50 small mb-0">Blvd. Tecnológico s/n, Col. Santa Fe, C.P. 68310, San Juan Bautista Tuxtepec, Oaxaca.</p>
+        </div>
+    </footer>
+
+    <!-- Bootstrap 5 JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
